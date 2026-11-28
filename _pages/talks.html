@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: "Talks"
+title: "Invited Talks and Wokshops"
 permalink: /talks/
 author_profile: true
 ---
@@ -25,7 +25,7 @@ author_profile: true
     width: 11px;
     height: 11px;
     border-radius: 50%;
-    background-color: #3b82f6;
+    background-color: #2563eb;
   }
   .timeline-date {
     font-size: 0.85rem;
@@ -50,6 +50,10 @@ author_profile: true
     font-size: 0.9rem;
     color: #555555;
   }
+  .timeline-body {
+    margin-top: 0.45rem;
+    font-size: 0.92rem;
+  }
 </style>
 
 {% assign sorted_talks = site.talks | sort: 'date' | reverse %}
@@ -65,8 +69,7 @@ author_profile: true
       {% assign next_year = next_post.date | date: "%Y" | plus: 0 %}
       {% assign next_month = next_post.date | date: "%m" | plus: 0 %}
 
-      {% assign year_diff = curr_year | minus: next_year %}
-      {% assign month_diff = year_diff | times: 12 | plus: curr_month | minus: next_month %}
+      {% assign month_diff = curr_year | minus: next_year | times: 12 | plus: curr_month | minus: next_month %}
       {% assign gap_px = month_diff | times: 14 | plus: 28 %}
 
       {% if gap_px < 28 %}
@@ -84,11 +87,19 @@ author_profile: true
       <div class="timeline-title">
         <a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>
       </div>
-      <div class="timeline-meta">
-        {% if post.type %}{{ post.type }}{% endif %}
-        {% if post.venue %} · <em>{{ post.venue }}</em>{% endif %}
-        {% if post.location %} · {{ post.location }}{% endif %}
-      </div>
+      {% if post.venue != "" or post.location != "" %}
+        <div class="timeline-meta">
+          {% if post.venue != "" %}<em>{{ post.venue }}</em>{% endif %}
+          {% if post.venue != "" and post.location != "" %} · {% endif %}
+          {% if post.location != "" %}{{ post.location }}{% endif %}
+        </div>
+      {% endif %}
+      {% assign trimmed_content = post.content | strip %}
+      {% if trimmed_content != "" %}
+        <div class="timeline-body">
+          {{ post.content }}
+        </div>
+      {% endif %}
     </div>
   {% endfor %}
 </div>
