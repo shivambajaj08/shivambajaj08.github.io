@@ -15,6 +15,8 @@ Previously,  I was a postdoctoral scholar in the School of Electrical and Comput
 
 # Recent news
 
+__12/01/2026:__ Our paper titled, "Designing Reduced Order Models via Behavioral Similarity" has been accepted for publication by IEEE Transactions on Automatic Control (IEEE-TAC)
+
 __10/20/2026:__ Our paper titled, "Leveraging Offline Data for Online Linear Quadratic Control" has been accepted for publication by IEEE Transactions on Automatic Control (IEEE-TAC)
 
 __10/13/2026:__ Our paper titled, "Personalized and Collaborative Online LQR via Thompson Sampling" has been accepted for publication at Neurips 2026
